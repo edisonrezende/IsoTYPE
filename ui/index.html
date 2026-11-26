@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>IsoTYPE</title>
+<link rel="icon" type="image/png" href="icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+  <header class="titlebar">
+    <button class="brand" id="brandBtn" title="Sobre o IsoTYPE"><img src="icon.png" alt=""><span>IsoTYPE</span></button>
+    <label class="search">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="q" placeholder="Buscar fontes, famílias, designers…" autocomplete="off">
+      <kbd>Ctrl K</kbd>
+    </label>
+    <div class="tb-right">
+      <button class="icon-btn" id="themeBtn" title="Modo claro / escuro"><svg id="themeIco" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"></svg></button>
+      <button class="icon-btn" id="inspBtn" title="Painel de informações"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M15 4v16"/></svg></button>
+    </div>
+  </header>
+
+  <div class="main">
+    <nav class="rail">
+      <button class="on" data-view="library" data-tip="Biblioteca"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 19V5M9 19V5M14 19l-1-14M19 19l-3-13"/></svg></button>
+      <button data-view="glyphs" data-tip="Mapa de glifos"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></button>
+      <button data-view="convert" data-tip="Converter"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h13l-3-3M20 17H7l3 3"/></svg><i class="badge" id="qBadge"></i></button>
+      <span class="sp"></span>
+      <button id="aboutBtn" data-tip="Sobre"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg></button>
+    </nav>
+
+    <aside class="side">
+      <div class="side-scroll" id="side"></div>
+      <div class="side-foot">
+        <button class="btn full" id="addFiles"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>Adicionar fontes</button>
+        <button class="btn" id="addFolder" title="Adicionar pasta"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></button>
+      </div>
+    </aside>
+
+    <section class="content">
+      <!-- LIBRARY -->
+      <div class="view" id="libraryView">
+        <div class="toolbar">
+          <div class="seg" id="layoutSeg">
+            <button class="on" data-layout="list" title="Lista"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+            <button data-layout="grid" title="Grade"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="6" height="6"/><rect x="14" y="4" width="6" height="6"/><rect x="4" y="14" width="6" height="6"/><rect x="14" y="14" width="6" height="6"/></svg></button>
+          </div>
+          <div class="seg" id="modeSeg">
+            <button class="on" data-mode="sentence">Frase</button>
+            <button data-mode="para">Parágrafo</button>
+            <button data-mode="waterfall">Cascata</button>
+            <button data-mode="alpha">Alfabeto</button>
+          </div>
+          <div class="tsep"></div>
+          <button class="icon-btn" id="alignBtn" title="Alinhamento"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h10M4 18h14"/></svg></button>
+          <button class="icon-btn" id="invertBtn" title="Inverter cores da amostra"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button>
+          <div class="slider"><input type="range" id="size" min="12" max="160" value="42"></div>
+          <span class="px" id="pxLbl">42px</span>
+          <button class="icon-btn" id="resetBtn" title="Restaurar"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></button>
+        </div>
+        <div class="head">
+          <h1 id="viewTitle">Todas as fontes</h1><span class="meta" id="viewMeta"></span>
+          <div class="filters" id="filters">
+            <button class="chipf on" data-f="all">Todas</button>
+            <button class="chipf" data-f="var">Variáveis</button>
+            <button class="chipf" data-f="OTF">OTF</button>
+            <button class="chipf" data-f="TTF">TTF</button>
+          </div>
+        </div>
+        <div class="scanbar" id="scanbar"><i></i><span></span></div>
+        <div class="list" id="list"></div>
+        <div class="samplebar">
+          <input id="sampleIn" value="A tipografia dá forma, ritmo e voz às ideias." spellcheck="false">
+          <div class="presets">
+            <button class="chipf" data-preset="A tipografia dá forma, ritmo e voz às ideias.">Frase</button>
+            <button class="chipf" data-preset="AaBbCcDdEeFfGg 0123456789">Aa 09</button>
+            <button class="chipf" data-preset="Hamburgefontsiv">Hambu</button>
+            <button class="chipf" data-preset="Ação · Coração · Pão de Açúcar">Acentos</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- GLYPH MAP -->
+      <div class="view" id="glyphsView" hidden>
+        <div class="toolbar gm-bar">
+          <div class="gm-pick">
+            <input id="gmFamily" list="gmFamilies" placeholder="Escolha uma família…" autocomplete="off">
+            <datalist id="gmFamilies"></datalist>
+          </div>
+          <select class="sel-in" id="gmStyle"></select>
+          <div class="tsep"></div>
+          <label class="gm-search"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="gmQ" placeholder="ç, cedilla, U+00E7" autocomplete="off"></label>
+          <div class="seg" id="gmEnc"><button class="on" data-e="all">Todos</button><button data-e="enc">Com Unicode</button></div>
+          <div class="slider small"><input type="range" id="gmSize" min="40" max="120" value="64"></div>
+          <button class="btn" id="gmPrint" title="Exportar mapa em PDF"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9V3h12v6M6 18H4a1 1 0 0 1-1-1v-6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v6a1 1 0 0 1-1 1h-2M7 14h10v7H7z"/></svg>PDF</button>
+        </div>
+        <div class="gm">
+          <div class="gm-main">
+            <div class="gm-head">
+              <div><h1 id="gmTitle">Mapa de glifos</h1><span class="meta" id="gmMeta"></span></div>
+              <div class="coverage" id="gmCov"></div>
+            </div>
+            <div class="gm-blocks" id="gmBlocks"></div>
+            <div class="gm-grid" id="gmGrid"></div>
+          </div>
+          <aside class="gm-detail" id="gmDetail"></aside>
+        </div>
+      </div>
+
+      <!-- CONVERT -->
+      <div class="view convert" id="convertView" hidden>
+        <div class="conv-wrap">
+          <h1>Converter</h1>
+          <p class="lede">Arraste fontes, escolha o perfil de saída e converta. CFF ⇄ TrueType, autohint, instâncias de fontes variáveis, kits de webfont, UFO e renomeação de família.</p>
+          <div class="conv-grid">
+            <div class="card">
+              <h3>Fila <span class="hint" id="qCount"></span><button class="btn" id="qClear">Limpar</button></h3>
+              <div class="drop" id="drop">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 15V3m0 0-4 4m4-4 4 4M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg>
+                <span>Solte .otf .ttf .ttc .woff .woff2 aqui<br><small>ou use a seta <b>→</b> nas fontes da biblioteca</small></span>
+              </div>
+              <div class="q" id="queue"></div>
+            </div>
+            <div class="card">
+              <h3>Perfil de saída</h3>
+              <div class="profiles" id="profiles"></div>
+            </div>
+            <div class="card">
+              <h3>Opções</h3>
+              <div class="opts">
+                <div class="opt"><div class="l">Autohint<small>ttfautohint nas saídas TrueType e web</small></div><div class="sw on" data-opt="autohint"></div></div>
+                <div class="opt"><div class="l">Remover sobreposições<small>Une contornos sobrepostos (TrueType)</small></div><div class="sw" data-opt="overlaps"></div></div>
+                <div class="opt"><div class="l">Pasta por família<small>Organiza a saída em subpastas</small></div><div class="sw on" data-opt="byFamily"></div></div>
+                <div class="opt"><div class="l">Renomear / mesclar família<small>Todos os itens recebem este nome</small></div><input class="sel-in" id="optFamily" placeholder="Manter original" style="width:150px"></div>
+                <div class="opt"><div class="l">Subconjunto Unicode</div>
+                  <select class="sel-in" id="optSubset"><option value="all">Todos os glifos</option><option value="latin">Latin básico</option><option value="latin-ext">Latin estendido</option><option value="latin-cyrillic">Latin + Cirílico</option></select></div>
+              </div>
+            </div>
+            <div class="card">
+              <h3>Fontes variáveis</h3>
+              <div class="opts">
+                <div class="opt"><div class="l">Modo<small>Para fontes com eixos (wght, wdth, opsz…)</small></div>
+                  <select class="sel-in" id="optVar"><option value="keep">Manter variável</option><option value="named">Instâncias nomeadas</option><option value="custom">Instância personalizada</option></select></div>
+              </div>
+              <div id="axesBox"><p class="hint" style="margin-top:10px">Adicione uma fonte variável à fila para editar os eixos.</p></div>
+            </div>
+          </div>
+          <div class="log" id="log" hidden></div>
+          <div class="conv-foot">
+            <span class="path">Saída: <b id="outDir">—</b></span>
+            <button class="btn" id="outPick">Alterar pasta</button>
+            <button class="btn" id="outOpen">Abrir pasta</button>
+            <button class="btn primary" id="runBtn">Converter tudo</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <aside class="insp closed" id="insp">
+      <div class="insp-tabs" id="inspTabs">
+        <button class="on" data-t="info">Info</button>
+        <button data-t="axes">Eixos</button>
+      </div>
+      <div class="insp-body" id="inspBody"></div>
+      <div class="insp-foot">
+        <button class="btn full" id="toGlyphs">Glifos</button>
+        <button class="btn full" id="toConvert">Converter</button>
+        <button class="btn primary full" id="activateBtn">Ativar</button>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<div class="modal" id="about" hidden>
+  <div class="about">
+    <button class="icon-btn close" data-close title="Fechar"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    <img src="icon.png" alt="" class="about-logo">
+    <h2>IsoTYPE</h2>
+    <p class="ver" id="aboutVer">versão 1.0.0</p>
+    <p class="tag">Sua tipografia. Seu território.</p>
+    <div class="credits">
+      <span class="lbl">Criado por</span>
+      <span class="glitch" data-text="Lyniker Paiva">Lyniker Paiva</span>
+      <span class="glitch" data-text="Edison Rezende">Edison Rezende</span>
+    </div>
+    <p class="fine">Código aberto sob a <a href="#" data-ext="license">Licença Apache 2.0</a> · <a href="#" data-ext="repo">GitHub</a><br>Motor construído com fontTools, ttfautohint, skia-pathops e pywebview.</p>
+  </div>
+</div>
+
+<div class="ctx" id="ctx" hidden></div>
+<div class="toast" id="toast"></div>
+<div class="drop-overlay" id="dropOv">Solte para adicionar à biblioteca</div>
+<script src="app.js"></script>
+</body>
+</html>

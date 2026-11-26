@@ -1,0 +1,26 @@
+IsoTYPE
+Copyright 2026 Lyniker Paiva and Edison Rezende
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+The portable build bundles the following third-party software, each under its
+own license:
+
+  fontTools ............ MIT License — https://github.com/fonttools/fonttools
+  ttfautohint / ttfautohint-py
+                         FreeType License (FTL) / MIT — https://freetype.org/ttfautohint/
+                         Portions of this software are copyright © The FreeType Project
+                         (www.freetype.org). All rights reserved.
+  skia-pathops ......... BSD-3-Clause — https://github.com/fonttools/skia-pathops
+  cffsubr (AFDKO tx) ... Apache-2.0 — https://github.com/adobe-type-tools/cffsubr
+  ufo2ft ............... MIT License — https://github.com/googlefonts/ufo2ft
+  ufoLib2 .............. Apache-2.0 — https://github.com/fonttools/ufoLib2
+  ufo-extractor ........ MIT License — https://github.com/robotools/extractor
+  Brotli ............... MIT License — https://github.com/google/brotli
+  pywebview ............ BSD-3-Clause — https://github.com/r0x0r/pywebview
+  pythonnet ............ MIT License — https://github.com/pythonnet/pythonnet
+  Python ............... PSF License — https://www.python.org
+  PyInstaller bootloader GPL-2.0 with bootloader exception — https://pyinstaller.org
+
+IsoTYPE is an independent project and is not affiliated with or endorsed by
+FontLab, FontBase or any other font tool vendor.
