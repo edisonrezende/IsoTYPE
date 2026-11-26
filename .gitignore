@@ -7,3 +7,9 @@ __pycache__/
 prototype/
 docs/
 release/
+
+# cópias do app compilado / arquivos do Explorer
+/IsoTYPE.exe
+/_internal/
+desktop.ini
+*.zip

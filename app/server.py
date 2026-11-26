@@ -17,7 +17,7 @@ from urllib.parse import unquote, urlparse, parse_qs
 from . import engine
 from .library import Library, DATA, base_dir
 
-VERSION = "1.0.0"
+VERSION = "1.0.1"
 
 
 def ui_dir() -> Path:
